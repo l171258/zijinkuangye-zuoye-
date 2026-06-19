@@ -50,32 +50,36 @@ const steps = [
 
 <style scoped>
 .about-standard {
-  padding: 60px 0;
+  padding: 72px 0;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 56px;
 }
 
 .section-header h2 {
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 900;
   color: var(--color-text);
-  margin: 0 0 12px;
+  margin: 0 0 16px;
+  background: linear-gradient(135deg, var(--color-text-light) 50%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .section-header p {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--color-text-muted);
   margin: 0;
+  line-height: 1.7;
 }
 
 .standard-timeline {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-  max-width: 1000px;
+  gap: 28px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
@@ -98,13 +102,19 @@ const steps = [
 
 .timeline-icon {
   display: flex;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-lg);
-  background: rgba(0, 212, 255, 0.1);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(180, 180, 180, 0.06));
   color: var(--color-primary);
+  transition: all 0.3s var(--ease-premium);
+}
+
+.timeline-item:hover .timeline-icon {
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.2), rgba(180, 180, 180, 0.1));
+  transform: scale(1.05);
 }
 
 .timeline-content {

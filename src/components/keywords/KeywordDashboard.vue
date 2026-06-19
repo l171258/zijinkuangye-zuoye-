@@ -118,7 +118,7 @@ const getRiskPercent = (level) => {
 
 <style scoped>
 .keyword-dashboard {
-  margin-bottom: 32px;
+  padding: 24px;
 }
 
 .dashboard-header {

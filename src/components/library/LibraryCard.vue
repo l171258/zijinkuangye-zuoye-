@@ -1,38 +1,34 @@
 <template>
   <article class="document-card" :class="[`tone-${doc.tone}`, { 'is-expanded': expanded }]">
     <div class="card-main">
-      <div class="document-body">
-        <div class="document-meta">
-          <span class="type-badge">{{ doc.displayType }}</span>
-          <span class="date-line">
-            <IconGlyph name="clock" />
-            {{ doc.dateLabel }}
-          </span>
-          <span class="risk-pill" :class="`risk-${doc.riskLevel}`">{{ doc.riskLevel }}风险</span>
-        </div>
-        
-        <h2>{{ doc.title }}</h2>
-        
-        <div class="tag-row">
-          <span v-for="tag in doc.tags" :key="tag">#{{ tag }}</span>
-        </div>
-        
-        <p class="summary">{{ doc.summary }}</p>
+      <div class="document-meta">
+        <span class="type-badge">{{ doc.displayType }}</span>
+        <span class="date-line">
+          <IconGlyph name="clock" />
+          {{ doc.dateLabel }}
+        </span>
+        <span class="risk-pill" :class="`risk-${doc.riskLevel}`">{{ doc.riskLevel }}风险</span>
       </div>
-      
-      <aside class="keyword-area" aria-label="文献高频词">
-        <div>
-          <p>核心高频词</p>
-          <strong>{{ doc.keywordPreview }}</strong>
-        </div>
-        
-        <button type="button" @click="$emit('toggle-detail', doc.id)">
-          {{ expanded ? '收起详情' : '查看详情' }}
-          <IconGlyph name="external" />
-        </button>
-      </aside>
+
+      <h2>{{ doc.title }}</h2>
+
+      <div class="tag-row">
+        <span v-for="tag in doc.tags" :key="tag">#{{ tag }}</span>
+      </div>
+
+      <p class="summary">{{ doc.summary }}</p>
+
+      <div class="keyword-area" aria-label="文献高频词">
+        <p>核心高频词</p>
+        <strong>{{ doc.keywordPreview }}</strong>
+      </div>
+
+      <button type="button" class="detail-toggle" @click="$emit('toggle-detail', doc.id)">
+        {{ expanded ? '收起详情' : '查看详情' }}
+        <IconGlyph name="external" />
+      </button>
     </div>
-    
+
     <div v-if="expanded" class="detail-panel">
       <div>
         <span>文本节选</span>
@@ -74,7 +70,7 @@ defineEmits(['toggle-detail'])
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.03), transparent 34%),
+    radial-gradient(circle at 0% 0%, rgba(201, 162, 39, 0.04), transparent 34%),
     linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)),
     var(--color-bg-card);
   box-shadow: var(--shadow-deep);
@@ -83,15 +79,15 @@ defineEmits(['toggle-detail'])
 }
 
 .document-card.is-expanded {
-  border-color: rgba(0, 212, 255, 0.3);
-  box-shadow: 0 42px 120px rgba(0, 0, 0, 0.5);
+  border-color: rgba(201, 162, 39, 0.3);
+  box-shadow: 0 42px 120px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 162, 39, 0.1);
 }
 
 .document-card::before {
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: var(--tone-color, var(--color-primary));
+  background: linear-gradient(180deg, var(--tone-color, var(--color-primary)), rgba(180, 180, 180, 0.5));
   opacity: 0.72;
   transition: all 0.36s var(--ease-premium);
   content: '';
@@ -103,21 +99,33 @@ defineEmits(['toggle-detail'])
   transform: scaleY(1.02);
 }
 
+.document-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.36s var(--ease-premium);
+}
+
+.document-card:hover::after {
+  opacity: 1;
+}
+
 .document-card:hover {
   border-color: var(--color-border-hover);
-  box-shadow: 0 38px 110px rgba(0, 0, 0, 0.46);
+  box-shadow: 0 38px 110px rgba(0, 0, 0, 0.46), 0 0 30px rgba(201, 162, 39, 0.08);
   transform: translateY(-3px);
 }
 
 .card-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   padding: clamp(24px, 3.2vw, 36px);
-}
-
-.document-body {
-  min-width: 0;
 }
 
 .document-meta {
@@ -125,7 +133,6 @@ defineEmits(['toggle-detail'])
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
 }
 
 .type-badge,
@@ -166,10 +173,9 @@ defineEmits(['toggle-detail'])
 }
 
 h2 {
-  max-width: 820px;
   margin: 0;
   color: var(--color-text);
-  font-size: clamp(22px, 2.4vw, 30px);
+  font-size: clamp(18px, 1.8vw, 24px);
   font-weight: 900;
   line-height: 1.28;
   transition: color 0.3s var(--ease-premium);
@@ -183,13 +189,12 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 18px 0;
 }
 
 .tag-row span {
   padding: 5px 9px;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(201, 162, 39, 0.08);
   color: rgba(255, 255, 255, 0.62);
   font-size: 12px;
   font-weight: 900;
@@ -197,34 +202,28 @@ h2 {
 }
 
 .document-card:hover .tag-row span {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(201, 162, 39, 0.12);
   color: rgba(255, 255, 255, 0.78);
   transform: translateY(-1px);
 }
 
 .summary {
   display: -webkit-box;
-  max-width: 850px;
   margin: 0;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   color: rgba(255, 255, 255, 0.68);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.75;
 }
 
 .keyword-area {
-  display: flex;
-  align-items: flex-end;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 26px;
-  text-align: right;
+  margin-top: 4px;
 }
 
 .keyword-area p {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: rgba(255, 255, 255, 0.38);
   font-size: 12px;
   font-weight: 950;
@@ -234,42 +233,44 @@ h2 {
 .keyword-area strong {
   display: block;
   color: rgba(255, 255, 255, 0.82);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
-.keyword-area button {
+.detail-toggle {
   display: inline-flex;
   min-width: 156px;
-  min-height: 50px;
+  min-height: 46px;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(201, 162, 39, 0.2);
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
   color: var(--color-bg);
   cursor: pointer;
   font-size: 14px;
   font-weight: 950;
   transition: all 0.3s var(--ease-premium);
+  margin-top: 4px;
 }
 
-.keyword-area button:hover {
-  background: var(--color-accent);
+.detail-toggle:hover {
+  background: linear-gradient(135deg, var(--color-primary-light), rgba(180, 180, 180, 0.6));
   transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201, 162, 39, 0.25);
 }
 
-.keyword-area button:active {
+.detail-toggle:active {
   transform: translateY(0) scale(0.97);
 }
 
-.keyword-area button .icon-glyph {
+.detail-toggle .icon-glyph {
   font-size: 17px;
   transition: transform 0.3s var(--ease-premium);
 }
 
-.keyword-area button:hover .icon-glyph {
+.detail-toggle:hover .icon-glyph {
   transform: translate(2px, -2px);
 }
 
@@ -313,6 +314,11 @@ h2 {
   font-size: 13px;
   font-weight: 900;
   text-decoration: none;
+  transition: color 0.3s var(--ease-premium);
+}
+
+.detail-panel a:hover {
+  color: var(--color-primary);
 }
 
 .tone-policy {
@@ -320,11 +326,11 @@ h2 {
 }
 
 .tone-news {
-  --tone-color: var(--color-success);
+  --tone-color: rgba(180, 180, 180, 0.6);
 }
 
 .tone-corporate {
-  --tone-color: #d3a078;
+  --tone-color: #d4a574;
 }
 
 .tone-global {
@@ -332,7 +338,7 @@ h2 {
 }
 
 .tone-data {
-  --tone-color: #bba2ff;
+  --tone-color: rgba(200, 200, 200, 0.7);
 }
 
 .tone-esg {
@@ -354,26 +360,17 @@ h2 {
   .document-card,
   .document-card::before,
   .tag-row span,
-  .keyword-area button,
-  .keyword-area button .icon-glyph {
+  .detail-toggle,
+  .detail-toggle .icon-glyph {
     transition: none;
   }
-  
+
   .detail-panel {
     animation: none;
   }
 }
 
 @media (max-width: 860px) {
-  .card-main {
-    grid-template-columns: 1fr;
-  }
-  
-  .keyword-area {
-    align-items: flex-start;
-    text-align: left;
-  }
-  
   .detail-panel {
     grid-template-columns: 1fr;
   }

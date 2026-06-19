@@ -1,9 +1,28 @@
 <template>
   <main class="home-page">
     <ParticleBackground />
-    <HeroVideoSwiper :slides="videoSlides" />
-    <LibraryTopNav />
-    <HeroCenter />
+    
+    <section class="home-hero-new">
+      <div class="hero-left">
+        <HeroCenter />
+      </div>
+      <div class="hero-right">
+        <div class="hero-stats-panel">
+          <div class="stat-item-vertical">
+            <span class="stat-value-lg">{{ metrics.total }}</span>
+            <span class="stat-label-lg">合规文献</span>
+          </div>
+          <div class="stat-item-vertical">
+            <span class="stat-value-lg">{{ metrics.keywords }}</span>
+            <span class="stat-label-lg">核心关键词</span>
+          </div>
+          <div class="stat-item-vertical">
+            <span class="stat-value-lg">{{ metrics.sourceTypes }}</span>
+            <span class="stat-label-lg">来源维度</span>
+          </div>
+        </div>
+      </div>
+    </section>
     
     <HomeStatsSection id="library" :metrics="metrics" />
     <HomeVisualSection id="analysis" />
@@ -16,28 +35,11 @@
 import { computed, nextTick, onBeforeUnmount, onMounted } from 'vue'
 import docs from '../data/complianceDocs.json'
 import HeroCenter from '../components/home/HeroCenter.vue'
-import HeroVideoSwiper from '../components/home/HeroVideoSwiper.vue'
 import ParticleBackground from '../components/home/ParticleBackground.vue'
 import HomeCtaSection from '../components/home/HomeCtaSection.vue'
 import HomeFooter from '../components/home/HomeFooter.vue'
-import LibraryTopNav from '../components/gonggongzujian/LibraryTopNav.vue'
 import HomeStatsSection from '../components/home/HomeStatsSection.vue'
 import HomeVisualSection from '../components/home/HomeVisualSection.vue'
-
-const videoSlides = [
-  {
-    src: '/1pc.mp4',
-    label: '跨境矿业政策文本',
-  },
-  {
-    src: '/2pc.mp4',
-    label: '海南自贸港合规场景',
-  },
-  {
-    src: '/3pc.mp4',
-    label: '全球运营风险分析',
-  },
-]
 
 const metrics = computed(() => {
   const sourceTypes = new Set(docs.map((item) => item.sourceType))
@@ -76,13 +78,23 @@ const revealGroups = [
   },
   {
     selector:
-      '.visual-section .section-label, .visual-section h2, .visual-section .visual-copy > p, .visual-section .feature-item, .visual-section .action-btn-group',
-    variant: 'motion-reveal-left',
+      '.visual-section .section-label, .visual-section h2, .visual-section .section-header > p',
+    variant: 'motion-reveal-soft',
     step: 85,
   },
   {
-    selector: '.visual-section .visual-frame',
-    variant: 'motion-reveal-right',
+    selector: '.visual-section .feature-card',
+    variant: 'motion-reveal-card',
+    step: 70,
+  },
+  {
+    selector: '.visual-section .chart-card',
+    variant: 'motion-reveal-card',
+    step: 80,
+  },
+  {
+    selector: '.visual-section .section-footer',
+    variant: 'motion-reveal-soft',
     step: 0,
   },
   {
@@ -149,24 +161,110 @@ onBeforeUnmount(() => {
   color: var(--color-text);
 }
 
-.home-page::after {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100vh;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 107, 157, 0.1), transparent 35%),
-    radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.08), transparent 45%),
-    linear-gradient(180deg, rgba(26, 10, 32, 0.45) 0%, rgba(26, 10, 32, 0.15) 50%, rgba(26, 10, 32, 0.6) 100%);
-  content: "";
+
+
+.home-hero-new {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  min-height: calc(100vh - 80px);
+  padding: 120px clamp(20px, 4vw, 64px) 80px;
+  align-items: center;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px;
+  border-radius: var(--radius-2xl);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 162, 39, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.stat-item-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: rgba(201, 162, 39, 0.05);
+  transition: all 0.3s var(--ease-premium);
+}
+
+.stat-item-vertical:hover {
+  background: rgba(201, 162, 39, 0.1);
+  transform: translateY(-4px);
+}
+
+.stat-value-lg {
+  font-size: clamp(48px, 8vw, 72px);
+  font-weight: 900;
+  color: var(--color-primary);
+}
+
+.stat-label-lg {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 1024px) {
+  .home-hero-new {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 100px 20px 60px;
+    gap: 40px;
+  }
+  
+  .hero-right {
+    order: -1;
+  }
+  
+  .hero-stats-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+  }
+  
+  .stat-item-vertical {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .stat-value-lg {
+    font-size: clamp(32px, 10vw, 48px);
+  }
 }
 
 @media (max-width: 768px) {
   .home-page {
     min-height: 620px;
+  }
+  
+  .hero-stats-panel {
+    flex-direction: column;
+  }
+  
+  .stat-item-vertical {
+    min-width: auto;
   }
 }
 </style>

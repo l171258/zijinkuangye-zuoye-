@@ -81,31 +81,35 @@ const dimensions = [
 
 <style scoped>
 .about-dimensions {
-  padding: 60px 0;
+  padding: 72px 0;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 56px;
 }
 
 .section-header h2 {
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 900;
   color: var(--color-text);
-  margin: 0 0 12px;
+  margin: 0 0 16px;
+  background: linear-gradient(135deg, var(--color-text-light) 50%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .section-header p {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--color-text-muted);
   margin: 0;
+  line-height: 1.7;
 }
 
 .dimensions-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: 20px;
 }
 
 .dimension-card {
@@ -123,14 +127,19 @@ const dimensions = [
 
 .dimension-icon {
   display: flex;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-lg);
-  background: rgba(0, 212, 255, 0.1);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(180, 180, 180, 0.06));
   color: var(--color-primary);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  transition: all 0.3s var(--ease-premium);
+}
+
+.dimension-card:hover .dimension-icon {
+  transform: scale(1.05);
 }
 
 .dimension-card h3 {

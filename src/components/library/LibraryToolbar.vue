@@ -53,11 +53,12 @@ defineEmits(['reset', 'toggle-sort'])
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
+  padding: 8px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(36, 36, 36, 0.8));
+  border: 1px solid rgba(201, 162, 39, 0.15);
   margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .toolbar-left {
@@ -78,18 +79,19 @@ defineEmits(['reset', 'toggle-sort'])
 }
 
 .active-filter {
-  padding: 6px 12px;
+  padding: 6px 16px;
   border-radius: var(--radius-full);
-  background: rgba(0, 212, 255, 0.1);
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.2), rgba(184, 134, 11, 0.1));
   color: var(--color-primary);
   font-size: 12px;
   font-weight: 700;
+  border: 1px solid rgba(201, 162, 39, 0.3);
 }
 
 .toolbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .sort-btn,
@@ -97,10 +99,10 @@ defineEmits(['reset', 'toggle-sort'])
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 10px 18px;
   border: none;
-  border-radius: var(--radius-md);
-  background: transparent;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--color-text-muted);
   font-size: 13px;
   font-weight: 700;
@@ -110,8 +112,9 @@ defineEmits(['reset', 'toggle-sort'])
 
 .sort-btn:hover,
 .reset-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--color-text);
+  background: rgba(201, 162, 39, 0.15);
+  color: var(--color-primary);
+  transform: translateY(-1px);
 }
 
 .sort-btn .icon-glyph,

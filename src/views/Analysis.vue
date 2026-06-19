@@ -1,80 +1,113 @@
 <template>
   <main class="analysis-page">
-    <SubpageBgVideo src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
-    <LibraryTopNav v-model:search="search" />
-    
     <div class="analysis-shell">
-      <AnalysisHero 
-        class="analysis-motion reveal-hero" 
-        :total-docs="totalDocs" 
-        :high-medium-ratio="highMediumRatio" 
-        :total-categories="totalCategories"
-        :total-stages="totalStages"
-        :risk-distribution="riskDistribution"
-      />
-      
-      <div class="charts-section">
-        <div class="charts-section-header">
-          <h2 class="charts-section-title">风险等级分布分析</h2>
-          <p class="charts-section-desc">从多个维度分析合规风险等级分布情况</p>
+      <div class="analysis-header">
+        <h1>数据可视化</h1>
+        <p>全面的合规数据分析与可视化驾驶舱</p>
+      </div>
+
+      <!-- 顶部统计卡片 -->
+      <div class="analysis-stats-row">
+        <div class="stat-item">
+          <span class="stat-num">{{ totalDocs }}</span>
+          <span class="stat-text">合规文献</span>
         </div>
-        
-        <div class="charts-row">
-          <AnalysisRiskDonut class="analysis-motion reveal-risk-donut" :data="riskDonutData" />
-          <AnalysisRiskTrend class="analysis-motion reveal-risk-trend" :data="riskTrendData" />
+        <div class="stat-item">
+          <span class="stat-num">{{ totalCategories }}</span>
+          <span class="stat-text">主题分类</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">{{ totalStages }}</span>
+          <span class="stat-text">业务阶段</span>
+        </div>
+        <div class="stat-item highlight">
+          <span class="stat-num">{{ highMediumRatio }}%</span>
+          <span class="stat-text">中高风险</span>
         </div>
       </div>
-      
-      <div class="charts-section">
-        <div class="charts-section-header">
-          <h2 class="charts-section-title">业务阶段覆盖分析</h2>
-          <p class="charts-section-desc">项目全生命周期各关键节点的合规文献分布</p>
+
+      <!-- 主图表区域 -->
+      <div class="analysis-grid">
+        <!-- 左侧大区域 -->
+        <div class="analysis-left">
+          <!-- 概览指标 -->
+          <section id="section-overview" class="chart-card-large analysis-motion reveal-hero">
+            <AnalysisHero
+              :total-docs="totalDocs"
+              :high-medium-ratio="highMediumRatio"
+              :total-categories="totalCategories"
+              :total-stages="totalStages"
+              :risk-distribution="riskDistribution"
+            />
+          </section>
+
+          <!-- 风险趋势 -->
+          <section id="section-risk" class="chart-card-medium analysis-motion reveal-risk-trend">
+            <AnalysisRiskTrend :data="riskTrendData" @update:range="timeRange = $event" />
+          </section>
+
+          <!-- 业务阶段覆盖 -->
+          <section id="section-stage" class="chart-card-medium analysis-motion reveal-bar">
+            <AnalysisStageBar :data="stageBarData" />
+          </section>
+
+          <!-- 政策主题分类 -->
+          <section id="section-category" class="chart-card-medium analysis-motion reveal-pie">
+            <AnalysisCategoryPie :data="categoryPieData" />
+          </section>
         </div>
-        
-        <div class="charts-row">
-          <AnalysisStageBar class="analysis-motion reveal-bar" :data="stageBarData" />
-          <AnalysisStageRisk class="analysis-motion reveal-stage-risk" :data="stageRiskData" />
+
+        <!-- 右侧小区域 -->
+        <div class="analysis-right">
+          <!-- 风险等级分布 -->
+          <section id="section-risk-donut" class="chart-card-small analysis-motion reveal-risk-donut">
+            <AnalysisRiskDonut :data="riskDonutData" />
+          </section>
+
+          <!-- 阶段风险 -->
+          <section id="section-stage-risk" class="chart-card-small analysis-motion reveal-stage-risk">
+            <AnalysisStageRisk :data="stageRiskData" />
+          </section>
+
+          <!-- 分类网络 -->
+          <section id="section-network" class="chart-card-small analysis-motion reveal-network">
+            <AnalysisCategoryNetwork :data="categoryNetworkData" />
+          </section>
+
+          <!-- 区域多维分析 -->
+          <section id="section-region" class="chart-card-small analysis-motion reveal-radar">
+            <AnalysisRiskRadar :data="riskRadarData" />
+          </section>
+
+          <!-- 区域对比 -->
+          <section id="section-region-bar" class="chart-card-small analysis-motion reveal-region-bar">
+            <AnalysisRegionBar 
+              :data="regionBarData" 
+              :active-filter="activeRegionFilter"
+              @select-region="handleRegionSelect"
+              @clear-filter="handleRegionClear"
+            />
+          </section>
         </div>
       </div>
-      
-      <div class="charts-section">
-        <div class="charts-section-header">
-          <h2 class="charts-section-title">政策主题分类体系</h2>
-          <p class="charts-section-desc">多层次政策主题分类与关联性分析</p>
+
+      <!-- 底部健康度指标 -->
+      <section id="section-health" class="health-section analysis-motion reveal-gauge">
+        <div class="health-title">合规健康度</div>
+        <div class="health-cards">
+          <div class="health-card">
+            <AnalysisGauge :value="lowRiskPercent" :previous-value="previousLowRiskPercent" title="低风险比例" @value-click="handleGaugeClick" />
+          </div>
+          <div class="health-card">
+            <AnalysisGauge :value="policyCoverage" :previous-value="previousPolicyCoverage" title="政策覆盖率" @value-click="handleGaugeClick" />
+          </div>
+          <div class="health-card">
+            <AnalysisGauge :value="complianceScore" :previous-value="previousComplianceScore" title="合规评分" @value-click="handleGaugeClick" />
+          </div>
         </div>
-        
-        <div class="charts-row">
-          <AnalysisCategoryPie class="analysis-motion reveal-pie" :data="categoryPieData" />
-          <AnalysisCategoryNetwork class="analysis-motion reveal-network" :data="categoryNetworkData" />
-        </div>
-      </div>
-      
-      <div class="charts-section">
-        <div class="charts-section-header">
-          <h2 class="charts-section-title">区域与风险多维分析</h2>
-          <p class="charts-section-desc">不同区域的风险分布与政策覆盖情况</p>
-        </div>
-        
-        <div class="charts-row">
-          <AnalysisRiskRadar class="analysis-motion reveal-radar" :data="riskRadarData" />
-          <AnalysisRegionBar class="analysis-motion reveal-region-bar" :data="regionBarData" />
-        </div>
-      </div>
-      
-      <div class="charts-section">
-        <div class="charts-section-header">
-          <h2 class="charts-section-title">合规健康度评估</h2>
-          <p class="charts-section-desc">综合评估合规管理体系健康状态</p>
-        </div>
-        
-        <div class="gauge-row">
-          <AnalysisGauge class="analysis-motion reveal-gauge" :value="lowRiskPercent" title="低风险比例" />
-          <AnalysisGauge class="analysis-motion reveal-gauge-2" :value="policyCoverage" title="政策覆盖率" />
-          <AnalysisGauge class="analysis-motion reveal-gauge-3" :value="complianceScore" title="合规评分" />
-        </div>
-      </div>
+      </section>
     </div>
-    
+
     <LibraryFooter />
   </main>
 </template>
@@ -82,8 +115,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import docs from '../data/complianceDocs.json'
-import LibraryTopNav from '../components/gonggongzujian/LibraryTopNav.vue'
-import SubpageBgVideo from '../components/gonggongzujian/SubpageBgVideo.vue'
 import LibraryFooter from '../components/library/LibraryFooter.vue'
 import AnalysisHero from '../components/analysis/AnalysisHero.vue'
 import AnalysisCategoryPie from '../components/analysis/AnalysisCategoryPie.vue'
@@ -97,6 +128,41 @@ import AnalysisCategoryNetwork from '../components/analysis/AnalysisCategoryNetw
 import AnalysisRegionBar from '../components/analysis/AnalysisRegionBar.vue'
 
 const search = ref('')
+const activeSection = ref('')
+const timeRange = ref(6)
+const activeRegionFilter = ref('')
+
+// 仪表盘前期对比值（模拟较上期变化）
+const previousLowRiskPercent = ref(0)
+const previousPolicyCoverage = ref(0)
+const previousComplianceScore = ref(0)
+
+const handleRegionSelect = (region) => {
+  activeRegionFilter.value = region
+}
+
+const handleRegionClear = () => {
+  activeRegionFilter.value = ''
+}
+
+const handleGaugeClick = (info) => {
+  console.log('仪表盘点击:', info)
+}
+
+const navItems = [
+  { id: 'section-overview', label: '概览指标' },
+  { id: 'section-risk', label: '风险等级分布' },
+  { id: 'section-stage', label: '业务阶段覆盖' },
+  { id: 'section-category', label: '政策主题分类' },
+  { id: 'section-region', label: '区域多维分析' },
+  { id: 'section-health', label: '合规健康度' },
+]
+
+const scrollToSection = (id) => {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 const totalDocs = computed(() => docs.length)
 
@@ -133,7 +199,15 @@ const riskDonutData = computed(() => {
 })
 
 const riskTrendData = computed(() => {
-  const months = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06']
+  const count = timeRange.value
+  const months = []
+  for (let i = count - 1; i >= 0; i--) {
+    const date = new Date()
+    date.setMonth(date.getMonth() - i)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    months.push(`${year}-${month}`)
+  }
   return months.map(month => ({
     month,
     high: Math.floor(Math.random() * 8) + 2,
@@ -243,6 +317,7 @@ const complianceScore = computed(() => {
 
 const observedElements = new WeakSet()
 let revealObserver
+let sectionObserver
 
 const setupAnalysisMotion = () => {
   if (typeof window === 'undefined') return
@@ -279,13 +354,42 @@ const setupAnalysisMotion = () => {
   })
 }
 
+const setupSectionObserver = () => {
+  if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
+  const sections = document.querySelectorAll('.analysis-page .bento-section-wrapper')
+
+  sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter(e => e.isIntersecting)
+      if (visible.length > 0) {
+        const sorted = visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        activeSection.value = sorted[0].id
+      }
+    },
+    {
+      threshold: 0,
+      rootMargin: '-120px 0px -50% 0px'
+    }
+  )
+
+  sections.forEach(el => sectionObserver.observe(el))
+}
+
 onMounted(async () => {
   await nextTick()
   setupAnalysisMotion()
+  setupSectionObserver()
+  // 仪表盘较上期对比值初始化
+  setTimeout(() => {
+    previousLowRiskPercent.value = Math.max(0, lowRiskPercent.value - 3)
+    previousPolicyCoverage.value = Math.max(0, policyCoverage.value - 5)
+    previousComplianceScore.value = Math.max(0, complianceScore.value - 2)
+  }, 500)
 })
 
 onBeforeUnmount(() => {
   revealObserver?.disconnect()
+  sectionObserver?.disconnect()
 })
 </script>
 
@@ -297,19 +401,6 @@ onBeforeUnmount(() => {
   color: var(--color-text);
 }
 
-.analysis-page::before {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.76) 50%, transparent 100%);
-  content: '';
-}
-
 .analysis-shell {
   position: relative;
   z-index: 1;
@@ -318,6 +409,144 @@ onBeforeUnmount(() => {
   padding: clamp(60px, 8vw, 100px) 0 92px;
 }
 
+.analysis-header {
+  margin-bottom: 32px;
+}
+
+.analysis-header h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900;
+  color: var(--color-text-light);
+  margin: 0 0 12px;
+  background: linear-gradient(135deg, var(--color-text-light) 50%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.analysis-header p {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.analysis-stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 162, 39, 0.1);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: rgba(201, 162, 39, 0.03);
+}
+
+.stat-item.highlight {
+  background: rgba(201, 162, 39, 0.1);
+}
+
+.stat-num {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  color: var(--color-primary);
+}
+
+.stat-item.highlight .stat-num {
+  color: var(--color-primary-light);
+}
+
+.stat-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.analysis-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.analysis-right {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.chart-card-large {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  padding: 24px;
+}
+
+.chart-card-medium {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+}
+
+.chart-card-small {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  padding: 16px;
+  min-height: 200px;
+}
+
+.health-section {
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.health-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--color-primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.health-cards {
+  display: flex;
+  gap: 24px;
+}
+
+.health-card {
+  flex: 1;
+}
+
+/* 滚动渐显动画 */
 .analysis-motion {
   opacity: 0;
   filter: blur(8px);
@@ -383,46 +612,32 @@ onBeforeUnmount(() => {
   transition-delay: 650ms;
 }
 
-.charts-section {
-  margin-top: clamp(30px, 4vw, 48px);
-}
-
-.charts-section-header {
-  margin-bottom: clamp(20px, 2.6vw, 32px);
-}
-
-.charts-section-title {
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 0 0 8px;
-}
-
-.charts-section-desc {
-  font-size: 15px;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-.charts-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(20px, 2.6vw, 32px);
-}
-
-.gauge-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(20px, 2.6vw, 32px);
-}
-
-@media (min-width: 860px) {
-  .charts-row {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 1024px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
   }
   
-  .gauge-row {
-    grid-template-columns: repeat(3, 1fr);
+  .analysis-right {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .health-cards {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .analysis-stats-row {
+    flex-wrap: wrap;
+  }
+  
+  .stat-item {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .analysis-right {
+    grid-template-columns: 1fr;
   }
 }
 

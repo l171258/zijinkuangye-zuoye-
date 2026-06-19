@@ -2,9 +2,9 @@
   <div class="chart-card risk-trend-card">
     <div class="chart-card-header">
       <h3 class="chart-card-title">风险趋势分析</h3>
-      <select class="time-range-select">
-        <option>近6个月</option>
-        <option>近12个月</option>
+      <select class="time-range-select" v-model="selectedRange" @change="handleChange">
+        <option value="6">近6个月</option>
+        <option value="12">近12个月</option>
       </select>
     </div>
     <div class="chart-content">
@@ -70,7 +70,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 
 const props = defineProps({
   data: {
@@ -78,6 +78,14 @@ const props = defineProps({
     required: true
   }
 })
+
+const emit = defineEmits(['update:range'])
+
+const selectedRange = ref('6')
+
+const handleChange = () => {
+  emit('update:range', parseInt(selectedRange.value))
+}
 
 const formatMonth = (month) => {
   const [, m] = month.split('-')

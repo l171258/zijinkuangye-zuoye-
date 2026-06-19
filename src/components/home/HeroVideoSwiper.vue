@@ -52,10 +52,10 @@ const handleVideoError = (event) => {
   inset: 0;
   z-index: 0;
   background: 
-    radial-gradient(ellipse at 20% 20%, rgba(255, 107, 157, 0.22) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.18) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 70%),
-    linear-gradient(180deg, #1a0a20 0%, #2d1b3d 50%, #1a0a20 100%);
+    radial-gradient(ellipse at 20% 20%, rgba(201, 162, 39, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(100, 100, 100, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(26, 26, 26, 0.95) 0%, rgba(36, 36, 36, 0.9) 50%, rgba(26, 26, 26, 0.95) 100%);
 }
 
 .background-video {

@@ -1,7 +1,18 @@
 <template>
   <footer class="home-footer">
+    <div class="footer-decoration"></div>
+    
     <div class="footer-inner">
       <div class="footer-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <line x1="12" y1="22" x2="12" y2="15.5"></line>
+            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+            <polyline points="2 15.5 12 8.5 22 15.5"></polyline>
+            <line x1="12" y1="2" x2="12" y2="8.5"></line>
+          </svg>
+        </div>
         <span class="brand-name">三亚紫金矿业文本分析平台</span>
         <p class="brand-desc">跨境矿业合规智能分析系统</p>
       </div>
@@ -48,6 +59,10 @@
           <IconGlyph name="phone" />
           <span>0898-12345678</span>
         </div>
+        <div class="contact-item">
+          <IconGlyph name="map-pin" />
+          <span>海南省三亚市</span>
+        </div>
       </div>
     </div>
     
@@ -74,19 +89,50 @@ import IconGlyph from '../library/IconGlyph.vue'
   padding: 60px clamp(20px, 5vw, 64px) 30px;
   background: 
     linear-gradient(180deg, var(--color-bg) 0%, #0f0815 100%);
-  border-top: 1px solid var(--color-border);
+}
+
+.footer-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.3), transparent);
 }
 
 .footer-inner {
   display: grid;
   grid-template-columns: 1.5fr 2fr 1fr;
-  gap: 48px;
+  gap: 56px;
   max-width: 1240px;
   margin: 0 auto 40px;
 }
 
 .footer-brand {
-  padding-right: 20px;
+  padding-right: 24px;
+}
+
+.brand-icon {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--color-primary);
+  margin-bottom: 16px;
+  transition: all 0.3s var(--ease-premium);
+}
+
+.brand-icon:hover {
+  background: rgba(201, 162, 39, 0.15);
+  transform: scale(1.05);
+}
+
+.brand-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .brand-name {
@@ -101,12 +147,13 @@ import IconGlyph from '../library/IconGlyph.vue'
   font-size: 14px;
   color: var(--color-text-muted);
   margin: 0;
+  line-height: 1.6;
 }
 
 .footer-nav {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 28px;
 }
 
 .nav-group h4 {
@@ -115,6 +162,19 @@ import IconGlyph from '../library/IconGlyph.vue'
   color: var(--color-text-light);
   margin: 0 0 16px;
   letter-spacing: 0.05em;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.nav-group h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
 }
 
 .nav-group ul {
@@ -124,22 +184,24 @@ import IconGlyph from '../library/IconGlyph.vue'
 }
 
 .nav-group li {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .nav-group a {
   font-size: 14px;
   color: var(--color-text-muted);
   text-decoration: none;
-  transition: color 0.3s var(--ease-premium);
+  transition: all 0.3s var(--ease-premium);
+  display: inline-block;
 }
 
 .nav-group a:hover {
   color: var(--color-primary);
+  transform: translateX(4px);
 }
 
 .footer-contact {
-  padding-left: 20px;
+  padding-left: 28px;
   border-left: 1px solid var(--color-border);
 }
 
@@ -149,26 +211,45 @@ import IconGlyph from '../library/IconGlyph.vue'
   color: var(--color-text-light);
   margin: 0 0 16px;
   letter-spacing: 0.05em;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.footer-contact h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
 }
 
 .contact-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 14px;
   font-size: 14px;
   color: var(--color-text-muted);
+  transition: color 0.3s var(--ease-premium);
+}
+
+.contact-item:hover {
+  color: var(--color-primary);
 }
 
 .contact-item .icon-glyph {
   color: var(--color-primary);
+  flex-shrink: 0;
 }
 
 .footer-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 24px;
   border-top: 1px solid var(--color-border);
   max-width: 1240px;
   margin: 0 auto;
@@ -182,7 +263,7 @@ import IconGlyph from '../library/IconGlyph.vue'
 
 .footer-links {
   display: flex;
-  gap: 24px;
+  gap: 28px;
 }
 
 .footer-links a {
@@ -199,34 +280,65 @@ import IconGlyph from '../library/IconGlyph.vue'
 @media (max-width: 860px) {
   .footer-inner {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 40px;
+  }
+  
+  .footer-brand {
+    padding-right: 0;
+    text-align: center;
   }
   
   .footer-nav {
     grid-template-columns: repeat(3, 1fr);
   }
   
+  .nav-group h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
   .footer-contact {
     border-left: none;
     padding-left: 0;
-    padding-top: 20px;
+    padding-top: 24px;
     border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+  
+  .footer-contact h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .contact-item {
+    justify-content: center;
   }
 }
 
 @media (max-width: 640px) {
+  .home-footer {
+    padding: 48px clamp(20px, 5vw, 64px) 24px;
+  }
+  
   .footer-nav {
     grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+  
+  .nav-group h4::after {
+    left: 50%;
+    transform: translateX(-50%);
   }
   
   .footer-bottom {
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     text-align: center;
   }
   
   .footer-links {
-    gap: 16px;
+    gap: 20px;
   }
 }
 </style>

@@ -89,7 +89,7 @@ defineEmits(['select-category'])
   align-items: center;
   padding: 12px 16px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(168, 85, 247, 0.1));
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(180, 180, 180, 0.08));
 }
 
 .insight-label {
@@ -125,11 +125,11 @@ defineEmits(['select-category'])
 }
 
 .category-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(201, 162, 39, 0.08);
 }
 
 .category-btn.active {
-  background: rgba(0, 212, 255, 0.12);
+  background: rgba(201, 162, 39, 0.12);
   border-left: 3px solid var(--color-primary);
 }
 

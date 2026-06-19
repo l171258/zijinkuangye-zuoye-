@@ -43,14 +43,14 @@ import IconGlyph from '../library/IconGlyph.vue'
 
 .hero-logo {
   display: inline-flex;
-  width: 80px;
-  height: 80px;
+  width: 88px;
+  height: 88px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(168, 85, 247, 0.2));
-  border: 2px solid var(--color-border);
-  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(180, 180, 180, 0.08));
+  border: 2px solid rgba(201, 162, 39, 0.2);
+  margin-bottom: 28px;
 }
 
 .hero-logo .icon-glyph {
@@ -70,16 +70,16 @@ h1 {
 }
 
 .hero-description {
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 17px;
+  line-height: 1.85;
   color: var(--color-text-muted);
-  margin: 0 0 40px;
+  margin: 0 0 48px;
 }
 
 .hero-stats {
   display: flex;
   justify-content: center;
-  gap: 48px;
+  gap: clamp(32px, 8vw, 64px);
 }
 
 .stat-item {
@@ -89,7 +89,7 @@ h1 {
 }
 
 .stat-value {
-  font-size: 36px;
+  font-size: clamp(32px, 5vw, 44px);
   font-weight: 900;
   color: var(--color-primary);
 }
@@ -97,7 +97,9 @@ h1 {
 .stat-label {
   font-size: 13px;
   color: var(--color-text-muted);
-  margin-top: 4px;
+  margin-top: 6px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 @media (max-width: 640px) {

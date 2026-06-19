@@ -1,29 +1,20 @@
 <template>
-  <section class="keyword-cloud-section">
-    <div class="section-header">
-      <h2>特征词云图</h2>
-      <p>点击下方任意特征词以查看其合规风险分布与关联文献列表。</p>
-    </div>
-    
-    <div class="cloud-card">
-      <div class="tags-wrapper">
-        <button
-          v-for="kw in sortedKeywords"
-          :key="kw.name"
-          type="button"
-          class="cloud-tag"
-          :class="[
-            `weight-${getWeightClass(kw.count)}`,
-            { 'is-active': activeKeyword === kw.name }
-          ]"
-          @click="$emit('select-keyword', kw.name)"
-        >
-          {{ kw.name }}
-          <span class="tag-count">{{ kw.count }}</span>
-        </button>
-      </div>
-    </div>
-  </section>
+  <div class="tags-wrapper">
+    <button
+      v-for="kw in sortedKeywords"
+      :key="kw.name"
+      type="button"
+      class="cloud-tag"
+      :class="[
+        `weight-${getWeightClass(kw.count)}`,
+        { 'is-active': activeKeyword === kw.name }
+      ]"
+      @click="$emit('select-keyword', kw.name)"
+    >
+      {{ kw.name }}
+      <span class="tag-count">{{ kw.count }}</span>
+    </button>
+  </div>
 </template>
 
 <script setup>
@@ -56,65 +47,31 @@ const getWeightClass = (count) => {
 </script>
 
 <style scoped>
-.keyword-cloud-section {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(16px, 2.4vw, 24px);
-  margin-bottom: 32px;
-}
-
-.section-header h2 {
-  font-size: clamp(20px, 2.4vw, 26px);
-  font-weight: 900;
-  margin: 0 0 8px;
-  color: var(--color-text);
-}
-
-.section-header p {
-  font-size: 13.5px;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-.cloud-card {
-  padding: clamp(24px, 3.6vw, 40px);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: 
-    radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.03), transparent 60%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.005)),
-    var(--color-bg-card);
-  backdrop-filter: blur(20px);
-  box-shadow: var(--shadow-deep);
-  min-height: 240px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .tags-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 1.6vw, 16px);
-  max-width: 960px;
+  column-count: 3;
+  column-gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 5px 0;
 }
 
 .cloud-tag {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.02);
   border-radius: var(--radius-full);
   color: rgba(255, 255, 255, 0.72);
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 5px 10px;
   font-family: inherit;
+  font-size: 11px;
   transition: all 0.3s var(--ease-premium);
   will-change: transform, box-shadow;
+  break-inside: avoid;
+  margin-bottom: 8px;
 }
 
 .weight-high-max {
